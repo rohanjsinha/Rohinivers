@@ -1447,9 +1447,284 @@
       #rw-rohinivers .rw-meta h3 { letter-spacing: 0.08em; }
       #rw-rohinivers .rw-rail { border-left: 0; border-top: 1px solid rgba(22,25,31,0.08); }
     }
+
+    /* ==================== UNIQUE DESIGN SUITE ==================== */
+    /* A. Smooth Curtain Page Transition (threejs-page-transition / aruvi-saree style) */
+    .curtain-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      background: linear-gradient(135deg, #16191f 0%, #2c2420 55%, #8B5A4C 100%);
+      transform: translateY(100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F6F2EC;
+      font-family: 'Michroma', sans-serif;
+      font-size: clamp(14px, 2vw, 22px);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+    .curtain-wipe.in {
+      animation: curtainSweep 0.62s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+    }
+    @keyframes curtainSweep {
+      0% { transform: translateY(100%); }
+      45% { transform: translateY(0%); }
+      55% { transform: translateY(0%); }
+      100% { transform: translateY(-100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .curtain-wipe.in { animation: none; transform: translateY(100%); }
+    }
+
+    /* B. Awwwards Infinite Marquee Ticker */
+    .marquee-wrap {
+      overflow: hidden;
+      background: #16191f;
+      color: #f1f5fa;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 13px 0;
+      user-select: none;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 38px;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+      font-family: 'Michroma', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 38px; white-space: nowrap; }
+    .marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: #c99785; display: inline-block; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* C. Scroll Reveal + Clip-Path Entrance (Awwwards / GSAP style) */
+    .reveal-clip {
+      opacity: 0;
+      transform: translateY(26px);
+      clip-path: inset(0 0 12% 0 round 12px);
+      transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1), clip-path 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal-clip.is-in {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0% 0 round 12px);
+    }
+
+    /* D. 3D Curved Scroll-Driven Carousel (CodropsCarousels / OGL style) */
+    .arc-stage {
+      position: relative;
+      perspective: 1100px;
+      padding: 16px 0 24px;
+      overflow: hidden;
+    }
+    .arc-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 18px 22vw 28px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      align-items: center;
+    }
+    .arc-track::-webkit-scrollbar { display: none; }
+    .arc-card {
+      flex: 0 0 230px;
+      scroll-snap-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.25s, opacity 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .arc-card.is-center {
+      box-shadow: 0 20px 44px rgba(22,25,31,0.16);
+      border-color: var(--accent);
+    }
+    .arc-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      background: #f5f7fa;
+      mix-blend-mode: multiply;
+      padding: 10px;
+    }
+    .arc-meta {
+      padding: 10px 12px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .arc-meta strong {
+      font-family: 'Michroma', sans-serif;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .arc-meta span { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    /* E. Cloth-Wave Interactive Posters (domgl-cloth style) */
+    .cloth-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cloth-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #f1f5fa 0%, #e4ecf3 100%);
+      border: 1px solid var(--border);
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s;
+      transform-style: preserve-3d;
+    }
+    .cloth-card:hover {
+      box-shadow: 0 20px 40px rgba(22,25,31,0.15);
+    }
+    .cloth-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      padding: 14px;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .cloth-sheen {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.68) 49%, rgba(255,255,255,0.18) 56%, transparent 68%);
+      transform: translateX(-75%) skewX(-12deg);
+      transition: transform 0.75s cubic-bezier(0.22,1,0.36,1);
+    }
+    .cloth-card:hover .cloth-sheen {
+      transform: translateX(75%) skewX(-12deg);
+    }
+    .cloth-card:hover img {
+      transform: scale(1.06) skewY(-1deg);
+    }
+    .cloth-caption {
+      position: absolute;
+      left: 12px; right: 12px; bottom: 12px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px);
+      padding: 8px 11px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+    .cloth-caption strong { font-family: 'Michroma', sans-serif; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* F. Interactive Shoppable Hotspot Pins (mirceapiturca/Sections style) */
+    .hotspot-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .hotspot-stage {
+      position: relative;
+      aspect-ratio: 4 / 4.4;
+      max-height: 440px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f3f6fa 0%, #e7eef5 100%);
+      border: 1px solid var(--border);
+    }
+    .hotspot-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      padding: 18px;
+    }
+    .hs-pin {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #16191f;
+      color: #fff;
+      border: 2px solid #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .hs-pin::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(22,25,31,0.35);
+      animation: hsPulse 1.8s infinite;
+    }
+    .hs-pin.active { background: var(--accent); transform: translate(-50%, -50%) scale(1.16); }
+    @keyframes hsPulse {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .hs-tooltip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .hs-tooltip img {
+      width: 84px;
+      height: 104px;
+      object-fit: contain;
+      background: #f3f6fa;
+      mix-blend-mode: multiply;
+      border-radius: 8px;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .cloth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hotspot-layout { grid-template-columns: 1fr; }
+      .arc-card { flex: 0 0 190px; }
+      .arc-track { padding: 14px 16vw 24px; }
+    }
   </style>
 </head>
 <body>
+  <div class="curtain-wipe" id="curtainWipe" aria-hidden="true">ROHINIVERS</div>
   <div class="announcement">
     <span>Free Express Delivery across India above ₹1,999</span>
     <span>•</span>
@@ -1576,6 +1851,52 @@
       </div>
       <div class="look-tabs" id="lookTabs"></div>
       <div class="look-panel" id="lookPanel"></div>
+    </section>
+
+    <!-- Awwwards Infinite Marquee Ticker -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ROHINIVERS EDIT 2027 <i class="marquee-dot"></i> RUNWAY DEPTH LOOKBOOK <i class="marquee-dot"></i> 3D ARC COLLECTION <i class="marquee-dot"></i> CLOTH MOTION GALLERY <i class="marquee-dot"></i> FREE COD ACROSS INDIA <i class="marquee-dot"></i></span>
+        <span>ROHINIVERS EDIT 2027 <i class="marquee-dot"></i> RUNWAY DEPTH LOOKBOOK <i class="marquee-dot"></i> 3D ARC COLLECTION <i class="marquee-dot"></i> CLOTH MOTION GALLERY <i class="marquee-dot"></i> FREE COD ACROSS INDIA <i class="marquee-dot"></i></span>
+      </div>
+    </div>
+
+    <!-- 3D Curved Scroll-Driven Carousel (CodropsCarousels / OGL inspired) -->
+    <section class="ed-section reveal-clip" id="arcSection">
+      <div class="ed-head">
+        <div>
+          <div class="ed-eyebrow">3D Scroll Arc</div>
+          <h2>Curved Lookbook Gallery</h2>
+          <div class="ed-sub">Swipe horizontally — center dress pops forward in 3D perspective</div>
+        </div>
+      </div>
+      <div class="arc-stage">
+        <div class="arc-track" id="arcTrack"></div>
+      </div>
+    </section>
+
+    <!-- Cloth-Wave Interactive Showcase (domgl-cloth inspired) -->
+    <section class="ed-section reveal-clip" id="clothSection">
+      <div class="ed-head">
+        <div>
+          <div class="ed-eyebrow">Fabric &amp; Motion</div>
+          <h2>Cloth-Wave Posters</h2>
+          <div class="ed-sub">Hover or tap any dress to feel the light sheen &amp; cloth ripple</div>
+        </div>
+      </div>
+      <div class="cloth-grid" id="clothGrid"></div>
+    </section>
+
+    <!-- Shoppable Hotspot Pins (mirceapiturca/Sections inspired) -->
+    <section class="ed-section reveal-clip" id="hotspotSection">
+      <div class="ed-head">
+        <div>
+          <div class="ed-eyebrow">Interactive Pins</div>
+          <h2>Shoppable Hotspot Look</h2>
+          <div class="ed-sub">Tap numbered pins (1, 2, 3) to inspect &amp; quick-add matching pieces</div>
+        </div>
+      </div>
+      <div class="hotspot-layout" id="hotspotLayout"></div>
     </section>
 
     <!-- Swinging Clothes Rail -->
@@ -2088,6 +2409,8 @@ Black Velvet Gown,Party &amp; Gowns,2499,3499,12,JP-002,,Evening party wear"></t
     }
 
     function switchMode(mode) {
+      if (state.mode === mode) return;
+      triggerCurtain(mode === 'inventory' ? 'INVENTORY' : 'ROHINIVERS', () => {
       state.mode = mode;
       document.getElementById('storeView').style.display = mode === 'store' ? 'block' : 'none';
       document.getElementById('inventoryView').style.display = mode === 'inventory' ? 'block' : 'none';
@@ -2096,6 +2419,7 @@ Black Velvet Gown,Party &amp; Gowns,2499,3499,12,JP-002,,Evening party wear"></t
       const ms = document.getElementById('mbnShop'), mi = document.getElementById('mbnInv'); if (ms && mi) { ms.classList.toggle('active', mode === 'store'); mi.classList.toggle('active', mode === 'inventory'); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       renderAll();
+      });
     }
 
     function populateDatalists() {
@@ -2236,10 +2560,137 @@ Black Velvet Gown,Party &amp; Gowns,2499,3499,12,JP-002,,Evening party wear"></t
       if (card) card.style.transform = '';
     });
 
+
+    /* ==================== UNIQUE DESIGN SUITE CONTROLLER ==================== */
+    const HOTSPOT_ITEMS = [
+      { n: 1, id: 177, x: 52, y: 38, note: 'Hero Dress · Evening Satin Silhouette' },
+      { n: 2, id: 172, x: 30, y: 62, note: 'Paired Handbag · Structured Evening Bag' },
+      { n: 3, id: 185, x: 64, y: 82, note: 'Matched Footwear · Classic Heels' }
+    ];
+    let activeHotspot = 1;
+
+    function triggerCurtain(label, cb) {
+      const cw = document.getElementById('curtainWipe');
+      if (!cw || matchMedia('(prefers-reduced-motion:reduce)').matches) { cb(); return; }
+      cw.textContent = label || 'ROHINIVERS';
+      cw.classList.remove('in');
+      void cw.offsetWidth;
+      cw.classList.add('in');
+      setTimeout(cb, 260);
+    }
+
+    function renderUniqueDesignSuite() {
+      // 1. 3D Curved Scroll-Driven Carousel
+      const arcTrack = document.getElementById('arcTrack');
+      if (arcTrack) {
+        const arcItems = state.products.slice(0, 10);
+        arcTrack.innerHTML = arcItems.map(p => `
+          <div class="arc-card" onclick="openQuickView(${p.id})">
+            <img src="${esc(p.thumbnail || PLACEHOLDER_IMG)}" alt="${esc(p.title)}" />
+            <div class="arc-meta">
+              <strong>${esc(p.title)}</strong>
+              <span>${formatINR(getPriceData(p).sale)}</span>
+            </div>
+          </div>
+        `).join('');
+        const updateArc = () => {
+          const cards = [...arcTrack.querySelectorAll('.arc-card')];
+          const centerX = arcTrack.scrollLeft + arcTrack.clientWidth / 2;
+          cards.forEach(card => {
+            const cCenter = card.offsetLeft + card.offsetWidth / 2;
+            const norm = Math.max(-1.4, Math.min(1.4, (cCenter - centerX) / (arcTrack.clientWidth * 0.42)));
+            const rotY = (-norm * 26).toFixed(1);
+            const scale = (1.06 - Math.abs(norm) * 0.16).toFixed(3);
+            const tz = (-Math.abs(norm) * 70).toFixed(1);
+            const ty = (Math.abs(norm) * 14).toFixed(1);
+            card.style.transform = `translate3d(0, ${ty}px, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
+            card.style.opacity = Math.max(0.55, 1 - Math.abs(norm) * 0.25).toFixed(2);
+            card.classList.toggle('is-center', Math.abs(norm) < 0.28);
+          });
+        };
+        if (!arcTrack.dataset.bound) {
+          arcTrack.dataset.bound = '1';
+          arcTrack.addEventListener('scroll', () => requestAnimationFrame(updateArc), { passive: true });
+          window.addEventListener('resize', updateArc);
+        }
+        setTimeout(() => {
+          arcTrack.scrollLeft = Math.max(0, (arcTrack.scrollWidth - arcTrack.clientWidth) * 0.2);
+          updateArc();
+        }, 60);
+      }
+
+      // 2. Cloth-Wave Interactive Posters
+      const clothGrid = document.getElementById('clothGrid');
+      if (clothGrid) {
+        const clothIds = [178, 181, 162, 166];
+        const clothItems = clothIds.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+        clothGrid.innerHTML = clothItems.map(p => `
+          <div class="cloth-card" onclick="openQuickView(${p.id})" onmousemove="const r=this.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;this.style.transform='perspective(800px) rotateY('+(x*12)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';" onmouseleave="this.style.transform='';">
+            <img src="${esc(p.thumbnail || PLACEHOLDER_IMG)}" alt="${esc(p.title)}" />
+            <div class="cloth-sheen"></div>
+            <div class="cloth-caption">
+              <strong>${esc(p.title)}</strong>
+              <span>${formatINR(getPriceData(p).sale)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 3. Shoppable Hotspot Pins
+      const hsLayout = document.getElementById('hotspotLayout');
+      if (hsLayout) {
+        const activeMeta = HOTSPOT_ITEMS.find(h => h.n === activeHotspot) || HOTSPOT_ITEMS[0];
+        const heroProd = state.products.find(p => p.id === 177) || state.products[0];
+        const activeProd = state.products.find(p => p.id === activeMeta.id) || heroProd;
+        if (heroProd && activeProd) {
+          hsLayout.innerHTML = `
+            <div class="hotspot-stage">
+              <img src="${esc(heroProd.thumbnail || PLACEHOLDER_IMG)}" alt="Hotspot look" />
+              ${HOTSPOT_ITEMS.map(h => `
+                <button type="button" class="hs-pin ${h.n === activeHotspot ? 'active' : ''}" style="left:${h.x}%;top:${h.y}%;" onclick="activeHotspot=${h.n};renderUniqueDesignSuite();" aria-label="Pin ${h.n}">${h.n}</button>
+              `).join('')}
+            </div>
+            <div>
+              <div class="ed-eyebrow">Pin ${activeMeta.n} Selected</div>
+              <h3 style="font-family:var(--font-display);font-size:30px;font-weight:500;margin:4px 0 6px;">${esc(activeProd.title)}</h3>
+              <p style="font-size:13px;color:var(--ink-muted);margin:0;">${esc(activeMeta.note)}</p>
+              <div class="hs-tooltip">
+                <img src="${esc(activeProd.thumbnail || PLACEHOLDER_IMG)}" alt="${esc(activeProd.title)}" />
+                <div style="flex:1;min-width:0;">
+                  <strong style="display:block;font-size:14px;">${esc(activeProd.title)}</strong>
+                  <div style="font-size:12px;color:var(--ink-muted);margin:2px 0 8px;">${esc(activeProd.category)} · Stock: ${activeProd.stock}</div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <strong style="font-size:16px;">${formatINR(getPriceData(activeProd).sale)}</strong>
+                    <button class="btn-primary btn-sm" onclick="addToCart(${activeProd.id})">+ Add</button>
+                    <button class="btn-secondary btn-sm" onclick="openQuickView(${activeProd.id})">View</button>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+                ${HOTSPOT_ITEMS.map(h => `<button class="look-tab ${h.n === activeHotspot ? 'active' : ''}" onclick="activeHotspot=${h.n};renderUniqueDesignSuite();">Pin ${h.n}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Scroll-triggered reveal observer
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          revealObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal-clip').forEach(el => revealObs.observe(el));
+
     function renderAll() {
       document.getElementById('navTotalCount').textContent = state.products.length;
       populateDatalists();
       renderEditorialSections();
+      renderUniqueDesignSuite();
       renderStorefront();
       renderInventoryManager();
       updateCartUI();
